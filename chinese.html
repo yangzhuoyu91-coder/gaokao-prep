@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语文 · 新高考II卷</title>
+<style>
+  :root { --c: #c62828; --cl: #ffebee; --cd: #b71c1c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#333; }
+  .topbar { background:var(--cd); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:100; }
+  .topbar a { color:#fff; text-decoration:none; font-size:14px; opacity:0.8; }
+  .topbar h2 { font-size:19px; }
+  .mobile-toggle { margin-left:auto; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:5px 10px; border-radius:14px; cursor:pointer; font-size:12px; flex-shrink:0; }
+  body.mobile .topbar h2 { font-size:14px; }
+  body.mobile .container { padding:12px 10px; }
+  body.mobile .entry-grid { grid-template-columns:1fr; min-height:40vh; }
+  body.mobile .entry-card { padding:30px 18px; }
+  body.mobile .entry-card .icon { font-size:44px; }
+  body.mobile .entry-card h3 { font-size:18px; }
+  body.mobile .bk-wrap { grid-template-columns:repeat(2,1fr)!important; }
+  body.mobile .module-body { padding:10px 12px; }
+  body.mobile table { font-size:11px; }
+  .container { max-width:1200px; margin:0 auto; padding:20px; }
+
+  /* two big entry cards */
+  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; min-height:70vh; align-items:center; }
+  @media(max-width:600px){ .entry-grid{grid-template-columns:1fr; min-height:50vh;} }
+  .entry-card { background:#fff; border-radius:20px; padding:60px 32px; text-align:center; cursor:pointer; transition:transform .15s,box-shadow .15s; box-shadow:0 2px 16px rgba(0,0,0,0.06); }
+  .entry-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,0.12); }
+  .entry-card .icon { font-size:64px; margin-bottom:18px; display:block; }
+  .entry-card h3 { font-size:24px; margin-bottom:8px; color:#333; }
+  .entry-card .hint { font-size:15px; color:#999; }
+
+  /* expanded module */
+  .module { background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,0.05); margin-bottom:20px; display:none; overflow:hidden; }
+  .module.open { display:block; }
+  .module-header { padding:14px 22px; color:#fff; display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .module-header .icon { font-size:22px; }
+  .module-header h3 { font-size:17px; flex:1; }
+  .module-header .toggle { font-size:18px; }
+  .module-body { padding:18px 22px; display:none; }
+  .module-body.open { display:block; }
+
+  /* year buttons */
+  .year-row { display:flex; gap:8px; margin-bottom:16px; }
+  .year-btn { padding:7px 18px; border-radius:18px; border:2px solid #ddd; background:#fff; cursor:pointer; font-size:13px; font-weight:700; color:#888; }
+  .year-btn.active { border-color:var(--c); color:var(--c); background:var(--cl); }
+  .year-panel { display:none; }
+  .year-panel.active { display:block; }
+
+  h4 { font-size:14px; color:var(--c); margin:16px 0 6px; padding-bottom:4px; border-bottom:1px solid var(--cl); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px; }
+  th { background:#fafafa; padding:6px 8px; text-align:left; font-weight:600; border-bottom:2px solid #eee; font-size:12px; color:#888; }
+  td { padding:5px 8px; border-bottom:1px solid #f5f5f5; vertical-align:top; font-size:12px; }
+  .q-block { background:#fafafa; border-radius:8px; padding:10px 14px; margin-bottom:6px; border-left:4px solid var(--c); font-size:13px; line-height:1.7; }
+
+  /* textbook cards */
+  .tb-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:20px; }
+  @media(max-width:700px){ .tb-grid{grid-template-columns:repeat(2,1fr);} }
+  .tb-book { border-radius:10px; overflow:hidden; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+  .tb-spine { padding:16px 10px; color:#fff; text-align:center; min-height:80px; display:flex; flex-direction:column; justify-content:center; }
+  .tb-spine .vol { font-size:10px; opacity:0.85; }
+  .tb-spine .name { font-size:14px; font-weight:700; }
+  .tb-spine .pts { font-size:11px; margin-top:4px; background:rgba(255,255,255,0.22); border-radius:10px; padding:2px 8px; display:inline-block; }
+  .tb-detail { padding:10px 12px; background:#fff; font-size:11px; line-height:1.7; display:none; }
+  .tb-book.open .tb-detail { display:block; }
+  .tb-detail .chap { padding:2px 0; border-bottom:1px dotted #eee; }
+  .tb-detail .chap:last-child { border-bottom:none; }
+  .chap-type { font-weight:700; color:var(--c); }
+
+  .score-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+  .score-chip { padding:6px 12px; border-radius:16px; font-size:12px; font-weight:600; color:#fff; }
+  .tip { margin-top:14px; padding:10px 14px; background:#fff3cd; border-radius:8px; font-size:12px; color:#856404; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" id="backBtn">← 首页</a>
+  <h2>📖 语文 · 新高考II卷 · 150分</h2>
+  <button class="mobile-toggle" onclick="toggleMobile()" id="mBtn">📱</button>
+</div>
+
+<div class="container">
+
+<!-- ====== 两个入口卡片 ====== -->
+<div class="entry-grid" id="entries">
+  <div class="entry-card" onclick="openModule('exam')">
+    <span class="icon">📝</span>
+    <h3>原题数据</h3>
+    <span class="hint">2025 / 2024 年真题</span>
+  </div>
+  <div class="entry-card" onclick="openModule('textbook')">
+    <span class="icon">📚</span>
+    <h3>对应教材章节</h3>
+    <span class="hint">人教版(2019) 五册全覆盖</span>
+  </div>
+</div>
+
+<!-- ====== 原题数据模块 ====== -->
+<div class="module" id="mod-exam">
+  <div class="module-header" style="background:linear-gradient(135deg,#c62828,#e53935)" onclick="toggleBody('exam-body')">
+    <span class="icon">📝</span><h3>原题数据</h3><span class="toggle">▾</span>
+  </div>
+  <div class="module-body" id="exam-body">
+    <table>
+      <tr><th>年份</th><th>卷种</th><th>来源</th><th>链接</th></tr>
+      <tr><td>2025</td><td>新高考II卷</td><td>夸克网盘 PDF</td><td><a href="https://pan.quark.cn/s/bd0e2ccf2bf1" target="_blank">语文试题+答案</a></td></tr>
+      <tr><td>2025</td><td>新高考II卷</td><td>夸克网盘 合集</td><td><a href="https://pan.quark.cn/s/a7beb2f7dfbf" target="_blank">六科合集</a></td></tr>
+      <tr><td>2025</td><td>新高考II卷</td><td>四川教育网 docx</td><td><a href="https://www.scsqw.cn/upload/main/contentmanage/article/file/2025/06/13/202506131456055624.docx" target="_blank">语文真题 docx</a></td></tr>
+      <tr><td>2024</td><td>新高考II卷</td><td>中国教育在线</td><td><a href="https://gaokao.eol.cn/shiti/yw/202406/t20240612_2616033.shtml" target="_blank">2024语文真题</a></td></tr>
+      <tr><td>2024</td><td>新高考II卷</td><td>搜狐教育</td><td><a href="https://m.sohu.com/a/787922616_120886047/" target="_blank">2024真题+答案</a></td></tr>
+      <tr><td>2024</td><td>新高考II卷</td><td>21世纪教育网</td><td><a href="http://zy.21cnjy.com/20575050" target="_blank">PDF版</a></td></tr>
+    </table>
+    <p style="font-size:12px;color:#888;margin-top:8px;">夸克网盘需安装夸克App下载。scsqw.cn 直链浏览器可直接下载。</p>
+  </div>
+</div>
+
+<!-- ====== 教材章节模块 ====== -->
+<div class="module" id="mod-textbook">
+  <div class="module-header" style="background:linear-gradient(135deg,#b71c1c,#d32f2f)" onclick="toggleBody('tb-body')">
+    <span class="icon">📚</span><h3>对应教材章节</h3><span class="toggle">▾</span>
+  </div>
+  <div class="module-body" id="tb-body">
+    <style>
+      .bk-wrap { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+      @media(max-width:900px){ .bk-wrap{grid-template-columns:repeat(2,1fr);} }
+      .bk-col { border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+      .bk-title { font-size:15px; font-weight:700; color:#fff; padding:16px 12px; text-align:center; }
+      .bk-list { background:#fff; min-height:200px; }
+      .bk-row { padding:10px 12px; border-bottom:1px solid #f0f0f0; font-size:12px; }
+      .bk-row:last-child { border-bottom:none; }
+      .bk-unit { font-weight:700; color:#333; margin-bottom:4px; font-size:13px; }
+      .bk-content { color:#555; line-height:1.7; margin-bottom:4px; }
+      .bk-link { font-size:11px; }
+      .lvl3 { background:#c62828; color:#fff; padding:2px 8px; border-radius:10px; font-weight:700; font-size:11px; white-space:nowrap; }
+      .lvl2 { background:#fff3e0; color:#e65100; padding:2px 8px; border-radius:10px; font-weight:600; font-size:11px; white-space:nowrap; border:1px solid #ffcc80; }
+      .lvl1 { color:#bbb; font-size:11px; }
+  .prg { cursor:pointer; font-size:14px; user-select:none; margin-right:4px; display:inline-block; width:20px; text-align:center; flex-shrink:0; }
+  .prg.s0 { opacity:0.25; }
+  .prg.s1 { opacity:0.7; }
+  .prg.s2 { opacity:1; }
+      .leg { display:flex; gap:16px; margin-bottom:16px; font-size:11px; color:#888; }
+      .leg span { display:flex; align-items:center; gap:4px; }
+    </style>
+
+    <div class="leg"><span>⚪🟡🟢 点圆圈标掌握度</span> 
+      <span><b class="lvl3">高关联</b> 直接出题</span>
+      <span><b class="lvl2">中关联</b> 间接涉及</span>
+      <span><b class="lvl1">● 低关联</b> 少考</span>
+    </div>
+
+    <div class="bk-wrap">
+
+      <div class="bk-col"><!-- 必修上 -->
+        <div class="bk-title" style="background:linear-gradient(180deg,#c62828,#e53935)">必修 上册<span style="display:block;font-size:10px;opacity:0.8;margin-top:2px;">~70分</span></div>
+        <div class="bk-list">
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第一单元</div><div class="bk-content">沁园春·长沙 / 立在地球… / <b>百合花</b> / <b>香雪</b></div><div class="bk-link"><span class="lvl3">文学类</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第二单元</div><div class="bk-content">喜看稻菽 / 心有一团火 / 钟扬 / 工匠精神</div><div class="bk-link"><span class="lvl2">写作</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第三单元</div><div class="bk-content"><b>短歌行/归园田居/梦游天姥/登高/琵琶行/念奴娇/永遇乐/声声慢</b></div><div class="bk-link"><span class="lvl3">古诗+默写</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第四单元</div><div class="bk-content">家乡文化生活</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第五单元</div><div class="bk-content">《乡土中国》</div><div class="bk-link"><span class="lvl2">信息类</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第六单元</div><div class="bk-content"><b>劝学/师说</b> / 反对党八股 / 拿来主义</div><div class="bk-link"><span class="lvl3">文言+信息</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第七单元</div><div class="bk-content"><b>故都的秋/荷塘月色/我与地坛/赤壁赋/登泰山记</b></div><div class="bk-link"><span class="lvl3">文学类+默写</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第八单元</div><div class="bk-content"><b>词语积累与解释</b></div><div class="bk-link"><span class="lvl3">语言运用</span></div></div>
+        </div>
+      </div>
+
+      <div class="bk-col"><!-- 必修下 -->
+        <div class="bk-title" style="background:linear-gradient(180deg,#d32f2f,#ef5350)">必修 下册<span style="display:block;font-size:10px;opacity:0.8;margin-top:2px;">~65分</span></div>
+        <div class="bk-list">
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第一单元</div><div class="bk-content"><b>侍坐/齐桓晋文/庖丁解牛/烛之武/鸿门宴</b></div><div class="bk-link"><span class="lvl3">文言+默写</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第二单元</div><div class="bk-content">窦娥冤/雷雨/哈姆莱特</div><div class="bk-link"><span class="lvl2">戏剧</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第三单元</div><div class="bk-content"><b>青蒿素/建筑的特征/说木叶</b></div><div class="bk-link"><span class="lvl3">信息类</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第四单元</div><div class="bk-content">媒介素养</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第五单元</div><div class="bk-content"><b>谏逐客书/与妻书</b></div><div class="bk-link"><span class="lvl3">文言</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第六单元</div><div class="bk-content">祝福/林教头/套中人/<b>促织</b>/变形记</div><div class="bk-link"><span class="lvl3">文学+文言</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第七单元</div><div class="bk-content">《红楼梦》</div><div class="bk-link"><span class="lvl2">名著</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第八单元</div><div class="bk-content"><b>谏太宗/答司马/阿房宫赋/六国论</b></div><div class="bk-link"><span class="lvl3">文言+默写</span></div></div>
+        </div>
+      </div>
+
+      <div class="bk-col"><!-- 选必上 -->
+        <div class="bk-title" style="background:linear-gradient(180deg,#e64a19,#ff7043)">选必 上册<span style="display:block;font-size:10px;opacity:0.8;margin-top:2px;">~25分</span></div>
+        <div class="bk-list">
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第一单元</div><div class="bk-content">站起来了/长征/别了不列颠尼亚/县委书记</div><div class="bk-link"><span class="lvl2">写作</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第二单元</div><div class="bk-content"><b>论语十二章/大学之道/老子四章/兼爱</b></div><div class="bk-link"><span class="lvl3">文言</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第三单元</div><div class="bk-content">大卫·科波菲尔/复活/老人与海/百年孤独</div><div class="bk-link"><span class="lvl2">小说</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第四单元</div><div class="bk-content"><b>逻辑的力量</b></div><div class="bk-link"><span class="lvl3">语言运用</span></div></div>
+        </div>
+      </div>
+
+      <div class="bk-col"><!-- 选必中 -->
+        <div class="bk-title" style="background:linear-gradient(180deg,#c62828,#ad1457)">选必 中册<span style="display:block;font-size:10px;opacity:0.8;margin-top:2px;">~55分</span></div>
+        <div class="bk-list">
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第一单元</div><div class="bk-content"><b>社会历史的基础/改造我们的学习/人的正确思想/实践是真理标准</b></div><div class="bk-link"><span class="lvl3">信息类</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第二单元</div><div class="bk-content">记念刘和珍君/为了忘却/包身工/荷花淀</div><div class="bk-link"><span class="lvl2">文学类</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第三单元</div><div class="bk-content"><b>屈原列传/苏武传/过秦论/伶官传序</b></div><div class="bk-link"><span class="lvl3">文言+默写</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第四单元</div><div class="bk-content">玩偶之家/迷娘/致大海/树和天空</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        </div>
+      </div>
+
+      <div class="bk-col"><!-- 选必下 -->
+        <div class="bk-title" style="background:linear-gradient(180deg,#6a1b9a,#ab47bc)">选必 下册<span style="display:block;font-size:10px;opacity:0.8;margin-top:2px;">~40分</span></div>
+        <div class="bk-list">
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第一单元</div><div class="bk-content"><b>氓/离骚/孔雀东南飞/蜀道难/蜀相/望海潮/扬州慢</b></div><div class="bk-link"><span class="lvl3">古诗+默写</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第二单元</div><div class="bk-content"><b>阿Q正传/边城/大堰河</b>/秦腔/<b>茶馆</b></div><div class="bk-link"><span class="lvl3">文学类</span></div></div>
+          <div class="bk-row" style="background:#fff5f5"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第三单元</div><div class="bk-content"><b>陈情表/项脊轩志/兰亭集序/归去来兮辞</b>/种树郭橐驼/石钟山记</div><div class="bk-link"><span class="lvl3">文言+默写</span></div></div>
+          <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">第四单元</div><div class="bk-content">自然选择的证明/宇宙的边疆/天文学旷世之争</div><div class="bk-link"><span class="lvl2">信息类</span></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="score-row">
+      <span class="score-chip" style="background:#c62828">写作 60'</span><span class="score-chip" style="background:#d32f2f">文言文 20'</span><span class="score-chip" style="background:#e53935">语言运用 20'</span><span class="score-chip" style="background:#f44336">信息类 19'</span><span class="score-chip" style="background:#e64a19">文学类 16'</span><span class="score-chip" style="background:#ff7043">古诗 9'</span><span class="score-chip" style="background:#ff8a65">默写 6'</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function openModule(name){
+  document.getElementById('entries').style.display='none';
+  document.getElementById('mod-'+name).classList.add('open');
+  document.getElementById(name==='exam'?'exam-body':'tb-body').classList.add('open');
+  var b=document.getElementById('backBtn');
+  b.textContent='← 返回';
+  b.href='javascript:goBack()';
+}
+function goBack(){
+  document.getElementById('entries').style.display='grid';
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('open'));
+  document.querySelectorAll('.module-body').forEach(b=>b.classList.remove('open'));
+  var btn=document.getElementById('backBtn');
+  btn.textContent='← 首页';
+  btn.href='index.html';
+}
+function toggleBody(id){
+  document.getElementById(id).classList.toggle('open');
+}
+function switchYear(name,btn){
+  document.querySelectorAll('.year-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.year-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(name).classList.add('active');
+}
+(function(){
+  if(localStorage.getItem("mobileView")==="1"){ document.body.classList.add("mobile"); document.getElementById("mBtn").innerHTML="💻"; }
+})();
+function toggleMobile(){
+  var b=document.body, btn=document.getElementById("mBtn");
+  b.classList.toggle("mobile");
+  if(b.classList.contains("mobile")){ btn.innerHTML="💻"; localStorage.setItem("mobileView","1"); }
+  else { btn.innerHTML="📱"; localStorage.setItem("mobileView","0"); }
+}
+
+function cyclePrg(el){
+  var icons=["⚪","🟡","🟢"], cls=["s0","s1","s2"];
+  var cur=parseInt(el.getAttribute("data-s")||"0");
+  var nxt=(cur+1)%3;
+  el.textContent=icons[nxt]; el.className="prg "+cls[nxt]; el.setAttribute("data-s",nxt);
+  saveProg();
+}
+function saveProg(){
+  var d={}; document.querySelectorAll(".prg").forEach(function(p,i){
+    var s=p.getAttribute("data-s"); if(s&&s!=="0") d[i]=s;
+  });
+  localStorage.setItem("prog_"+document.title.split("·")[0].trim(),JSON.stringify(d));
+}
+(function(){
+  var d=JSON.parse(localStorage.getItem("prog_"+document.title.split("·")[0].trim())||"{}");
+  var icons=["⚪","🟡","🟢"], cls=["s0","s1","s2"];
+  document.querySelectorAll(".prg").forEach(function(p,i){
+    if(d[i]){ var s=parseInt(d[i]); p.textContent=icons[s]; p.className="prg "+cls[s]; p.setAttribute("data-s",s); }
+    else p.setAttribute("data-s","0");
+  });
+})();
+</script>
+</body>
+</html>

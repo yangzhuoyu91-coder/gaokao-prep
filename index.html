@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027高考备考 · 山西 物化地</title>
+<style>
+  :root {
+    --chinese: #c62828; --math: #1565c0; --english: #00695c;
+    --physics: #e65100; --chemistry: #6a1b9a; --geography: #2e7d32;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; color: #333; min-height: 100vh;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a237e, #283593, #1565c0);
+    color: #fff; text-align: center; padding: 48px 24px 40px; position: relative;
+  }
+  .header h1 { font-size: 32px; letter-spacing: 2px; margin-bottom: 8px; }
+  .header p { opacity: 0.8; font-size: 15px; }
+  .mobile-toggle {
+    position: absolute; top: 12px; right: 16px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; padding: 6px 14px; border-radius: 16px; cursor: pointer;
+    font-size: 13px; display: flex; align-items: center; gap: 6px;
+  }
+  .mobile-toggle:hover { background: rgba(255,255,255,0.25); }
+
+  /* ====== MOBILE MODE ====== */
+  body.mobile .header { padding: 36px 16px 28px; }
+  body.mobile .header h1 { font-size: 24px; }
+  body.mobile .header p { font-size: 13px; }
+  body.mobile .container { padding: 16px 12px; }
+  body.mobile .section-title { font-size: 15px; margin: 20px 0 12px; }
+  body.mobile .card-grid { grid-template-columns: 1fr; gap: 14px; }
+  body.mobile .card-banner { padding: 22px 18px 16px; }
+  body.mobile .card-banner h3 { font-size: 20px; }
+  body.mobile .card-banner .icon { font-size: 32px; }
+  body.mobile .card-body { padding: 14px 18px; }
+  body.mobile .card-body .stat-row { font-size: 14px; padding: 8px 0; }
+  body.mobile .footer { padding: 24px 16px; font-size: 12px; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+
+  .section-title {
+    font-size: 18px; color: #555; margin: 32px 0 16px;
+    padding-left: 12px; border-left: 4px solid #1565c0;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 768px) { .card-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; color: inherit;
+    display: block;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+  .card-banner { padding: 28px 24px 20px; color: #fff; position: relative; }
+  .card-banner .icon { font-size: 40px; margin-bottom: 8px; }
+  .card-banner h3 { font-size: 22px; font-weight: 700; }
+  .card-banner .meta { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+  .card-body { padding: 18px 24px; }
+  .card-body .stat-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; color: #666; border-bottom: 1px solid #f5f5f5; }
+  .card-body .stat-row:last-child { border-bottom: none; }
+  .card-body .stat-val { font-weight: 600; color: #333; }
+
+  .footer { text-align: center; padding: 40px; color: #999; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <button class="mobile-toggle" onclick="toggleMobile()" id="mobileBtn">📱 手机版</button>
+  <h1>📐 2027 高考备考</h1>
+  <p>山西 · 物理 + 化学 + 地理 | 新高考II卷 + 省命题卷（晋陕宁青）</p>
+</div>
+
+<div class="container">
+
+  <div class="section-title">全国统考 · 新高考 II 卷</div>
+  <div class="card-grid">
+
+    <a class="card" href="chinese.html">
+      <div class="card-banner" style="background:linear-gradient(135deg, #c62828, #e53935)">
+        <div class="icon">📖</div><h3>语文</h3>
+        <div class="meta">150分 · 150分钟</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row"><span>写作</span><span class="stat-val">60分 / 40%</span></div>
+        <div class="stat-row"><span>阅读</span><span class="stat-val">70分 / 46.7%</span></div>
+        <div class="stat-row"><span>语言运用</span><span class="stat-val">20分 / 13.3%</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="math.html">
+      <div class="card-banner" style="background:linear-gradient(135deg, #1565c0, #42a5f5)">
+        <div class="icon">📐</div><h3>数学</h3>
+        <div class="meta">150分 · 120分钟 · 19题</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row"><span>选择题（单+多）</span><span class="stat-val">58分 / 38.7%</span></div>
+        <div class="stat-row"><span>填空题</span><span class="stat-val">15分 / 10%</span></div>
+        <div class="stat-row"><span>解答题</span><span class="stat-val">77分 / 51.3%</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="english.html">
+      <div class="card-banner" style="background:linear-gradient(135deg, #00695c, #26a69a)">
+        <div class="icon">🌐</div><h3>英语</h3>
+        <div class="meta">150分 · 120分钟</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row"><span>阅读+七选五</span><span class="stat-val">50分 / 33.3%</span></div>
+        <div class="stat-row"><span>写作（应用+续写）</span><span class="stat-val">40分 / 26.7%</span></div>
+        <div class="stat-row"><span>听力</span><span class="stat-val">30分 / 20%</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-title">省命题 · 晋陕宁青卷（陕西命题）</div>
+  <div class="card-grid">
+
+    <a class="card" href="physics.html">
+      <div class="card-banner" style="background:linear-gradient(135deg, #e65100, #ff7043)">
+        <div class="icon">⚡</div><h3>物理</h3>
+        <div class="meta">100分 · 75分钟</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row"><span>力学</span><span class="stat-val">~40分 / 40%</span></div>
+        <div class="stat-row"><span>电磁学</span><span class="stat-val">~35分 / 35%</span></div>
+        <div class="stat-row"><span>实验+热光原</span><span class="stat-val">~25分 / 25%</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="chemistry.html">
+      <div class="card-banner" style="background:linear-gradient(135deg, #6a1b9a, #ab47bc)">
+        <div class="icon">🧪</div><h3>化学</h3>
+        <div class="meta">100分 · 75分钟</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row"><span>反应原理</span><span class="stat-val">~24分 / 24%</span></div>
+        <div class="stat-row"><span>结构+有机</span><span class="stat-val">~38分 / 38%</span></div>
+        <div class="stat-row"><span>实验+必修</span><span class="stat-val">~38分 / 38%</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="geography.html">
+      <div class="card-banner" style="background:linear-gradient(135deg, #2e7d32, #66bb6a)">
+        <div class="icon">🌍</div><h3>地理</h3>
+        <div class="meta">100分 · 75分钟</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row"><span>自然地理</span><span class="stat-val">~42分 / 42%</span></div>
+        <div class="stat-row"><span>人文地理</span><span class="stat-val">~38分 / 38%</span></div>
+        <div class="stat-row"><span>区域地理</span><span class="stat-val">~20分 / 20%</span></div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="footer">数据：2025年高考真题分析 | 教材：人教版2019 | 持续更新</div>
+
+<script>
+(function(){
+  if(localStorage.getItem('mobileView')==='1'){ document.body.classList.add('mobile'); document.getElementById('mobileBtn').innerHTML='💻 桌面版'; }
+})();
+function toggleMobile(){
+  var b=document.body, btn=document.getElementById('mobileBtn');
+  b.classList.toggle('mobile');
+  if(b.classList.contains('mobile')){ btn.innerHTML='💻 桌面版'; localStorage.setItem('mobileView','1'); }
+  else { btn.innerHTML='📱 手机版'; localStorage.setItem('mobileView','0'); }
+}
+</script>
+</body>
+</html>

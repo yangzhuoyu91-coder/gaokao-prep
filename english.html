@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语 · 新高考II卷</title>
+<style>
+  :root { --c: #00695c; --cl: #e0f2f1; --cd: #004d40; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, "PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#333; }
+  .topbar { background:var(--cd); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:100; }
+  .topbar a { color:#fff; text-decoration:none; font-size:14px; opacity:0.8; } .topbar h2 { font-size:19px; }
+  .mobile-toggle { margin-left:auto; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:5px 10px; border-radius:14px; cursor:pointer; font-size:12px; flex-shrink:0; }
+  body.mobile .topbar h2 { font-size:14px; }
+  body.mobile .container { padding:12px 10px; }
+  body.mobile .entry-grid { grid-template-columns:1fr; min-height:40vh; }
+  body.mobile .entry-card { padding:30px 18px; }
+  body.mobile .entry-card .icon { font-size:44px; }
+  body.mobile .entry-card h3 { font-size:18px; }
+  body.mobile .bk-wrap { grid-template-columns:repeat(2,1fr)!important; }
+  body.mobile .module-body { padding:10px 12px; }
+  body.mobile table { font-size:11px; }
+  .container { max-width:1200px; margin:0 auto; padding:20px; }
+  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; min-height:70vh; align-items:center; }
+  @media(max-width:600px){ .entry-grid{grid-template-columns:1fr;min-height:50vh;} }
+  .entry-card { background:#fff; border-radius:20px; padding:60px 32px; text-align:center; cursor:pointer; box-shadow:0 2px 16px rgba(0,0,0,0.06); transition:transform .15s,box-shadow .15s; }
+  .entry-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,0.12); }
+  .entry-card .icon { font-size:64px; margin-bottom:18px; display:block; }
+  .entry-card h3 { font-size:24px; margin-bottom:8px; color:#333; }
+  .entry-card .hint { font-size:15px; color:#999; }
+  .module { background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,0.05); margin-bottom:20px; display:none; overflow:hidden; }
+  .module.open { display:block; }
+  .module-header { padding:14px 22px; color:#fff; display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .module-body { padding:18px 22px; display:none; }
+  .module-body.open { display:block; }
+  .year-row { display:flex; gap:8px; margin-bottom:16px; }
+  .year-btn { padding:7px 18px; border-radius:18px; border:2px solid #ddd; background:#fff; cursor:pointer; font-size:13px; font-weight:700; color:#888; }
+  .year-btn.active { border-color:var(--c); color:var(--c); background:var(--cl); }
+  .year-panel { display:none; }
+  .year-panel.active { display:block; }
+  h4 { font-size:14px; color:var(--c); margin:16px 0 6px; padding-bottom:4px; border-bottom:1px solid var(--cl); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px; }
+  th { background:#fafafa; padding:6px 8px; text-align:left; font-weight:600; border-bottom:2px solid #eee;font-size:12px;color:#888; }
+  td { padding:5px 8px; border-bottom:1px solid #f5f5f5; font-size:12px; }
+  .q-block { background:#fafafa; border-radius:8px; padding:10px 14px; margin-bottom:6px; border-left:4px solid var(--c); font-size:13px; line-height:1.7; }
+  .bk-wrap { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  @media(max-width:1000px){ .bk-wrap{grid-template-columns:repeat(4,1fr);} }
+  @media(max-width:600px){ .bk-wrap{grid-template-columns:repeat(2,1fr);} }
+  .bk-col { border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+  .bk-title { font-size:13px; font-weight:700; color:#fff; padding:12px 8px; text-align:center; }
+  .bk-list { background:#fff; min-height:150px; }
+  .bk-row { padding:7px 8px; border-bottom:1px solid #f0f0f0; font-size:11px; }
+  .bk-unit { font-weight:700; color:#333; margin-bottom:2px; font-size:11px; }
+  .bk-content { color:#555; line-height:1.5; margin-bottom:2px; }
+  .bk-link { font-size:10px; }
+  .lvl3 { background:var(--c); color:#fff; padding:1px 6px; border-radius:8px; font-weight:700; font-size:10px; }
+  .lvl2 { background:#e0f2f1; color:var(--c); padding:1px 6px; border-radius:8px; font-weight:600; font-size:10px; border:1px solid #80cbc4; }
+  .lvl1 { color:#bbb; font-size:10px; }
+  .prg { cursor:pointer; font-size:14px; user-select:none; margin-right:4px; display:inline-block; width:20px; text-align:center; flex-shrink:0; }
+  .prg.s0 { opacity:0.25; }
+  .prg.s1 { opacity:0.7; }
+  .prg.s2 { opacity:1; }
+  .leg { display:flex; gap:16px; margin-bottom:16px; font-size:11px; color:#888; }
+  .score-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+  .score-chip { padding:6px 12px; border-radius:16px; font-size:12px; font-weight:600; color:#fff; background:var(--c); }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html" id="backBtn">← 首页</a><h2>🌐 英语 · 新高考II卷 · 150分 | 教材：外研版(2019)</h2>
+  <button class="mobile-toggle" onclick="toggleMobile()" id="mBtn">📱</button></div>
+<div class="container">
+
+<div class="entry-grid" id="entries">
+  <div class="entry-card" onclick="openModule('exam')"><span class="icon">📝</span><h3>原题数据</h3><span class="hint">2025 / 2024 年真题</span></div>
+  <div class="entry-card" onclick="openModule('textbook')"><span class="icon">📚</span><h3>对应教材章节</h3><span class="hint">外研版(2019) 必修三册+选必四册</span></div>
+</div>
+
+<div class="module" id="mod-exam">
+  <div class="module-header" style="background:linear-gradient(135deg,#00695c,#26a69a)" onclick="toggleBody('exam-body')"><span class="icon">📝</span><h3>原题数据</h3><span>▾</span></div>
+  <div class="module-body" id="exam-body">
+    <table>
+      <tr><th>年份</th><th>卷种</th><th>来源</th><th>链接</th></tr>
+      <tr><td>2025</td><td>新高考II卷</td><td>夸克网盘 PDF</td><td><a href="https://pan.quark.cn/s/7ea9a6ec4f74" target="_blank">英语试题+答案</a></td></tr>
+      <tr><td>2025</td><td>新高考II卷</td><td>四川教育网 docx</td><td><a href="http://scdfz.sc.gov.cn/upload/main/contentmanage/article/file/2025/06/13/202506131457298186.docx" target="_blank">英语真题 docx</a></td></tr>
+      <tr><td>2025</td><td>新高考II卷</td><td>教习网</td><td><a href="https://www.51jiaoxi.com/doc-17088003.html" target="_blank">真题+解析</a></td></tr>
+      <tr><td>2025</td><td>新高考II卷</td><td>夸克网盘 合集</td><td><a href="https://pan.quark.cn/s/a7beb2f7dfbf" target="_blank">六科合集</a></td></tr>
+      <tr><td>2024</td><td>新高考II卷</td><td>中国教育在线</td><td><a href="https://gaokao.eol.cn/shiti/yy/202406/t20240613_2616244_12.shtml" target="_blank">2024真题+答案</a></td></tr>
+      <tr><td>2024</td><td>新高考II卷</td><td>21世纪教育网</td><td><a href="http://zy.21cnjy.com/20583955" target="_blank">2024解析版</a></td></tr>
+    </table>
+    <p style="font-size:12px;color:#888;margin-top:8px;">夸克网盘含听力音频。scdfz.sc.gov.cn 直链浏览器可直接下载 docx。</p>
+  </div>
+</div>
+
+<div class="module" id="mod-textbook">
+  <div class="module-header" style="background:linear-gradient(135deg,#004d40,#00695c)" onclick="toggleBody('tb-body')"><span class="icon">📚</span><h3>对应教材章节 · 外研版(2019)</h3><span>▾</span></div>
+  <div class="module-body" id="tb-body">
+    <div class="leg"><span>⚪🟡🟢 点圆圈标掌握度</span> <span><b class="lvl3">高关联</b> 直接出题</span><span><b class="lvl2">中关联</b> 间接涉及</span><span><b class="lvl1">● 低关联</b></span></div>
+    <p style="font-size:12px;color:#888;margin-bottom:12px;">外研版共7册（必修3册+选择性必修4册）。每册6单元。高考语篇主题与教材单元话题高度对应。</p>
+    <div class="bk-wrap">
+
+      <div class="bk-col"><div class="bk-title" style="background:linear-gradient(180deg,#00695c,#26a69a)">必修 一<span style="display:block;font-size:10px;opacity:0.8;">话题关联</span></div><div class="bk-list">
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U1 A New Start</div><div class="bk-content">校园生活·新起点</div><div class="bk-link"><span class="lvl3">应用文写作</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U2 Exploring English</div><div class="bk-content">英语语言·学习策略</div><div class="bk-link"><span class="lvl2">语言学习</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U3 Family Matters</div><div class="bk-content">家庭关系·代际沟通</div><div class="bk-link"><span class="lvl3">完形/读后续写</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U4 Friends Forever</div><div class="bk-content">友谊·人际交往</div><div class="bk-link"><span class="lvl2">七选五</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U5 Into the Wild</div><div class="bk-content">野生动物·自然探索</div><div class="bk-link"><span class="lvl3">阅读C篇话题</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U6 At One with Nature</div><div class="bk-content">人与自然和谐共处</div><div class="bk-link"><span class="lvl3">语法填空话题</span></div></div>
+      </div></div>
+
+      <div class="bk-col"><div class="bk-title" style="background:linear-gradient(180deg,#00796b,#4db6ac)">必修 二<span style="display:block;font-size:10px;opacity:0.8;">话题关联</span></div><div class="bk-list">
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U1 Food for Thought</div><div class="bk-content">饮食文化·食物哲学</div><div class="bk-link"><span class="lvl3">阅读话题</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U2 Let's Celebrate!</div><div class="bk-content">节日文化·庆祝活动</div><div class="bk-link"><span class="lvl3">应用文写作</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U3 On the Move</div><div class="bk-content">体育运动·健康生活</div><div class="bk-link"><span class="lvl3">应用文15'(体育)</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U4 Stage and Screen</div><div class="bk-content">表演艺术·电影戏剧</div><div class="bk-link"><span class="lvl2">文化背景</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U5 On the Road</div><div class="bk-content">旅行·探索世界</div><div class="bk-link"><span class="lvl3">阅读A篇话题</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U6 Earth First</div><div class="bk-content">环境保护·地球优先</div><div class="bk-link"><span class="lvl3">阅读D篇话题</span></div></div>
+      </div></div>
+
+      <div class="bk-col"><div class="bk-title" style="background:linear-gradient(180deg,#00897b,#80cbc4)">必修 三<span style="display:block;font-size:10px;opacity:0.8;">话题关联</span></div><div class="bk-list">
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U1 Knowing Me</div><div class="bk-content">人际关系·自我认知</div><div class="bk-link"><span class="lvl3">读后续写主题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U2 Making a Difference</div><div class="bk-content">社会贡献·志愿服务</div><div class="bk-link"><span class="lvl2">七选五话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U3 World of Science</div><div class="bk-content">科学世界·科技发展</div><div class="bk-link"><span class="lvl2">阅读话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U4 Amazing Art</div><div class="bk-content">艺术·创造力</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U5 What an Adventure</div><div class="bk-content">探险·挑战自我</div><div class="bk-link"><span class="lvl2">阅读背景</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U6 Disaster and Hope</div><div class="bk-content">灾难·希望·重建</div><div class="bk-link"><span class="lvl2">阅读话题</span></div></div>
+      </div></div>
+
+      <div class="bk-col"><div class="bk-title" style="background:linear-gradient(180deg,#004d40,#00796b)">选必 一<span style="display:block;font-size:10px;opacity:0.8;">话题关联</span></div><div class="bk-list">
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U1 Laugh out Loud!</div><div class="bk-content">幽默·喜剧·笑声</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U2 Onwards & Upwards</div><div class="bk-content">励志成长·不断进步</div><div class="bk-link"><span class="lvl3">完形填空话题</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U3 Faster Higher Stronger</div><div class="bk-content">体育精神·奥运会</div><div class="bk-link"><span class="lvl3">应用文15'(体育)</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U4 Meeting the Muse</div><div class="bk-content">艺术灵感·创作</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U5 Revealing Nature</div><div class="bk-content">探索自然奥秘</div><div class="bk-link"><span class="lvl2">阅读话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U6 Nurturing Nature</div><div class="bk-content">生态保护·呵护自然</div><div class="bk-link"><span class="lvl2">阅读D篇话题</span></div></div>
+      </div></div>
+
+      <div class="bk-col"><div class="bk-title" style="background:linear-gradient(180deg,#00695c,#4db6ac)">选必 二<span style="display:block;font-size:10px;opacity:0.8;">话题关联</span></div><div class="bk-list">
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U1 Growing Up</div><div class="bk-content">成长·青春·选择</div><div class="bk-link"><span class="lvl3">读后续写主题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U2 Improving Yourself</div><div class="bk-content">自我提升·习惯养成</div><div class="bk-link"><span class="lvl2">完形话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U3 Times Change!</div><div class="bk-content">时代变迁·社会发展</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U4 Breaking Boundaries</div><div class="bk-content">打破界限·文化交流</div><div class="bk-link"><span class="lvl3">读后续写主题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U5 A Delicate World</div><div class="bk-content">脆弱生态·保护</div><div class="bk-link"><span class="lvl2">环保话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U6 Survival</div><div class="bk-content">生存·逆境·韧性</div><div class="bk-link"><span class="lvl2">完形话题</span></div></div>
+      </div></div>
+
+      <div class="bk-col"><div class="bk-title" style="background:linear-gradient(180deg,#26a69a,#80cbc4)">选必 三<span style="display:block;font-size:10px;opacity:0.8;">话题关联</span></div><div class="bk-list">
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U1 Face Values</div><div class="bk-content">外表·价值观·审美</div><div class="bk-link"><span class="lvl3">读后续写主题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U2 A Life's Work</div><div class="bk-content">职业奉献·人生事业</div><div class="bk-link"><span class="lvl2">完形话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U3 War and Peace</div><div class="bk-content">战争与和平</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U4 Glimpse of Future</div><div class="bk-content">未来展望·科技</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U5 Learning from Nature</div><div class="bk-content">向自然学习·仿生</div><div class="bk-link"><span class="lvl2">阅读话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U6 Nature in Words</div><div class="bk-content">文字中的自然</div><div class="bk-link"><span class="lvl2">语法填空话题</span></div></div>
+      </div></div>
+
+      <div class="bk-col"><div class="bk-title" style="background:linear-gradient(180deg,#4db6ac,#b2dfdb)">选必 四<span style="display:block;font-size:10px;opacity:0.8;">话题关联</span></div><div class="bk-list">
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U1 Looking Forwards</div><div class="bk-content">展望未来·人生规划</div><div class="bk-link"><span class="lvl2">写作话题</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U2 Lessons in Life</div><div class="bk-content">人生启示·哲理</div><div class="bk-link"><span class="lvl2">完形/读后续写</span></div></div>
+        <div class="bk-row" style="background:#e0f2f1"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U3 World Meets China</div><div class="bk-content">文化交流·中国与世界</div><div class="bk-link"><span class="lvl3">读后续写·文化</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U4 Everyday Economics</div><div class="bk-content">日常经济学·消费</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U5 Into the Unknown</div><div class="bk-content">探索未知·冒险</div><div class="bk-link"><span class="lvl1">●</span></div></div>
+        <div class="bk-row"><span class="prg s0" onclick="event.stopPropagation();cyclePrg(this)" data-key="">⚪</span><div class="bk-unit">U6 Space and Beyond</div><div class="bk-content">太空探索·航天</div><div class="bk-link"><span class="lvl2">阅读话题</span></div></div>
+      </div></div>
+
+    </div>
+    <div class="score-row"><span class="score-chip">阅读 50'</span><span class="score-chip">写作 40'</span><span class="score-chip">听力 30'</span><span class="score-chip">完形 15'</span><span class="score-chip">语法 15'</span></div>
+  </div>
+</div>
+
+</div>
+<script>
+function openModule(name){
+  document.getElementById('entries').style.display='none';
+  document.getElementById('mod-'+name).classList.add('open');
+  document.getElementById(name==='exam'?'exam-body':'tb-body').classList.add('open');
+  var b=document.getElementById('backBtn'); b.textContent='← 返回'; b.href='javascript:goBack()';
+}
+function goBack(){
+  document.getElementById('entries').style.display='grid';
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('open'));
+  document.querySelectorAll('.module-body').forEach(b=>b.classList.remove('open'));
+  var btn=document.getElementById('backBtn'); btn.textContent='← 首页'; btn.href='index.html';
+}
+function toggleBody(id){ document.getElementById(id).classList.toggle('open'); }
+function switchYear(name,btn){
+  document.querySelectorAll('.year-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.year-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active'); document.getElementById(name).classList.add('active');
+}
+(function(){
+  if(localStorage.getItem("mobileView")==="1"){ document.body.classList.add("mobile"); document.getElementById("mBtn").innerHTML="💻"; }
+})();
+function toggleMobile(){
+  var b=document.body, btn=document.getElementById("mBtn");
+  b.classList.toggle("mobile");
+  if(b.classList.contains("mobile")){ btn.innerHTML="💻"; localStorage.setItem("mobileView","1"); }
+  else { btn.innerHTML="📱"; localStorage.setItem("mobileView","0"); }
+}
+
+function cyclePrg(el){
+  var icons=["⚪","🟡","🟢"], cls=["s0","s1","s2"];
+  var cur=parseInt(el.getAttribute("data-s")||"0");
+  var nxt=(cur+1)%3;
+  el.textContent=icons[nxt]; el.className="prg "+cls[nxt]; el.setAttribute("data-s",nxt);
+  saveProg();
+}
+function saveProg(){
+  var d={}; document.querySelectorAll(".prg").forEach(function(p,i){
+    var s=p.getAttribute("data-s"); if(s&&s!=="0") d[i]=s;
+  });
+  localStorage.setItem("prog_"+document.title.split("·")[0].trim(),JSON.stringify(d));
+}
+(function(){
+  var d=JSON.parse(localStorage.getItem("prog_"+document.title.split("·")[0].trim())||"{}");
+  var icons=["⚪","🟡","🟢"], cls=["s0","s1","s2"];
+  document.querySelectorAll(".prg").forEach(function(p,i){
+    if(d[i]){ var s=parseInt(d[i]); p.textContent=icons[s]; p.className="prg "+cls[s]; p.setAttribute("data-s",s); }
+    else p.setAttribute("data-s","0");
+  });
+})();
+</script>
+</body>
+</html>
